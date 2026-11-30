@@ -1,7 +1,7 @@
 <!-- ![Alt Text](https://github.com/vergiLgood1/vergiLgood1/blob/main/Cover%20(7).png) -->
 <div align="center">
   <a href="https://github.com/vergiLgood1">
-    <img src="assets/header-pixart.gif" width="100%" height="340px" alt="Ghibli Landscape Header" style="border-radius: 15px; box-shadow: 0 4px 8px rgba(122, 162, 247, 0.2);">
+    <img src="assets/elaria.webp" width="100%" alt="Ghibli Landscape Header" />
   </a>
 </div>
 
