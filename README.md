@@ -1,7 +1,7 @@
 <!-- ![Alt Text](https://github.com/vergiLgood1/vergiLgood1/blob/main/Cover%20(7).png) -->
 <div align="center">
   <a href="https://github.com/vergiLgood1">
-    <img src="assets/elaria.webp" width="100%" alt="Ghibli Landscape Header" />
+    <img src="assets/celestial_engraving_moonlit_star.webp" width="100%" alt="Ghibli Landscape Header" />
   </a>
 </div>
 
