@@ -44,38 +44,46 @@
   </p>
 </div>
 
----
-
 ## 🛠️ Tech Stack
 
-### 🎨 Frontend & Mobile
-| Tech | Role | Tech | Role |
-| :---: | :--- | :---: | :--- |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" width="32" alt="Next.js" /><br/>**Next.js** | React framework for SSR, SSG, &amp; full-stack web apps | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" width="32" alt="React" /><br/>**React** | Component-based UI library |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" width="32" alt="TypeScript" /><br/>**TypeScript** | Strongly typed JavaScript for maintainable codebases | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="32" alt="JavaScript" /><br/>**JavaScript** | Core language for interactive web development |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" width="32" alt="Tailwind CSS" /><br/>**Tailwind CSS** | Utility-first styling for fast, responsive UI | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flutter/flutter-original.svg" width="32" alt="Flutter" /><br/>**Flutter** | Cross-platform mobile app development |
-
-### ⚙️ Backend & ORM
-| Tech | Role | Tech | Role |
-| :---: | :--- | :---: | :--- |
-| <img src="https://hono.dev/images/logo.png" width="32" alt="Hono.js" /><br/>**Hono.js** | Lightweight, fast web framework for edge &amp; Node runtimes | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="32" alt="Node.js" /><br/>**Node.js** | Server-side JavaScript runtime |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/denojs/denojs-original.svg" width="32" alt="Deno" /><br/>**Deno** | Modern runtime with built-in TypeScript &amp; security defaults | <img src="https://cdn.worldvectorlogo.com/logos/prisma-3.svg" width="32" alt="Prisma ORM" /><br/>**Prisma ORM** | Type-safe database toolkit &amp; schema workflow |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongoose/mongoose-original.svg" width="32" alt="Mongoose" /><br/>**Mongoose** | Object modeling layer for MongoDB &amp; Node.js | <img src="https://raw.githubusercontent.com/orm/drizzle-orm/main/assets/drizzle-orm-icon.svg" width="32" alt="Drizzle ORM" /><br/>**Drizzle ORM** | Lightweight TypeScript ORM close to SQL |
-
-### 🗄️ Databases & Cloud
-| Tech | Role | Tech | Role |
-| :---: | :--- | :---: | :--- |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" width="32" alt="PostgreSQL" /><br/>**PostgreSQL** | Reliable relational database for complex data | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" width="32" alt="MySQL" /><br/>**MySQL** | Widely used open-source relational database |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" width="32" alt="Supabase" /><br/>**Supabase** | Postgres backend with auth, storage, &amp; realtime APIs | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-plain.svg" width="32" alt="Firebase" /><br/>**Firebase** | App platform for auth, hosting, &amp; cloud services |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" width="32" alt="MongoDB" /><br/>**MongoDB** | Flexible document database for JSON-like data | — | — |
-
-### 🔧 Tools & Workflow
-| Tech | Role | Tech | Role |
-| :---: | :--- | :---: | :--- |
-| <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" width="32" alt="VS Code" /><br/>**VS Code** | Primary code editor &amp; extension environment | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="32" alt="Git" /><br/>**Git** | Version control &amp; branching workflow |
-| <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" width="32" alt="Postman" /><br/>**Postman** | API testing, collections, &amp; debugging | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/npm/npm-original-wordmark.svg" width="32" alt="npm / pnpm" /><br/>**npm / pnpm** | Dependency &amp; monorepo package management |
-
----
+<table>
+  <tr>
+    <td width="250" align="center" valign="top">
+      <h4>🎨 Frontend</h4>
+      <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind&theme=dark" alt="Frontend" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>💻 Languages</h4>
+      <img src="https://skillicons.dev/icons?i=ts,js&theme=dark" alt="Languages" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>📱 Mobile</h4>
+      <img src="https://skillicons.dev/icons?i=flutter&theme=dark" alt="Mobile" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>⚙️ Backend</h4>
+      <img src="https://skillicons.dev/icons?i=nodejs,deno&theme=dark" alt="Backend" />
+    </td>
+  </tr>
+  <tr>
+    <td width="250" align="center" valign="top">
+      <h4>🧩 ORM &amp; ODM</h4>
+      <img src="https://skillicons.dev/icons?i=prisma,mongodb&theme=dark" alt="ORM & ODM" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>🗄️ Databases</h4>
+      <img src="https://skillicons.dev/icons?i=postgres,mysql&theme=dark" alt="Databases" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>☁️ Cloud &amp; BaaS</h4>
+      <img src="https://skillicons.dev/icons?i=supabase,firebase&theme=dark" alt="Cloud & BaaS" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>🔧 Dev Tools</h4>
+      <img src="https://skillicons.dev/icons?i=vscode,git,postman,pnpm&theme=dark" alt="Dev Tools" />
+    </td>
+  </tr>
+</table>
 
 ## 📊 GitHub Activity
 
