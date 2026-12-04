@@ -79,11 +79,17 @@
 
 ## 📊 GitHub Activity
 
-<p align="center">
-  <a href="https://github.com/vergiLgood1">
-    <img alt="GitHub Stats" src="https://vergilgood1-github-readme-stats.vercel.app/api/?username=vergiLgood1&custom_title=GitHub%20Stats&show_icons=true&include_all_commits=true&count_private=true&theme=tokyo-night&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&icon_color=bb9af7&text_color=9aa5ce" height="185" />
-  </a>
-  <a href="https://github.com/vergiLgood1">
-    <img title="GitHub Streak Stats" alt="Streak Stats" src="https://github-readme-streak-stats-pi-fawn.vercel.app?user=vergiLgood1&theme=tokyonight&hide_border=true&dates=9aa5ce&sideLabels=7aa2f7&ring=7aa2f7&fire=7aa2f7" height="185" />
-  </a>
-</p>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/vergiLgood1">
+        <img width="100%" alt="GitHub Stats" src="https://vergilgood1-github-readme-stats.vercel.app/api/?username=vergiLgood1&custom_title=GitHub%20Stats&show_icons=true&include_all_commits=true&count_private=true&theme=tokyo-night&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&icon_color=bb9af7&text_color=9aa5ce" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/vergiLgood1">
+        <img width="100%" title="GitHub Streak Stats" alt="Streak Stats" src="https://github-readme-streak-stats-pi-fawn.vercel.app?user=vergiLgood1&theme=tokyonight&hide_border=true&dates=9aa5ce&sideLabels=7aa2f7&ring=7aa2f7&fire=7aa2f7" />
+      </a>
+    </td>
+  </tr>
+</table>
