@@ -50,39 +50,41 @@
   <tr>
     <td width="250" align="center" valign="top">
       <h4>🎨 Frontend</h4>
-      <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,html,css&theme=dark" alt="Frontend" />
+      <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind&theme=dark" alt="Next.js, React, Tailwind CSS" /><br/>
+      <img src="https://skillicons.dev/icons?i=html,css&theme=dark" alt="HTML and CSS" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>💻 Languages</h4>
-      <img src="https://skillicons.dev/icons?i=ts,js,python,go,php,dart,lua,rust,java&theme=dark" alt="Programming languages" />
+      <img src="https://skillicons.dev/icons?i=ts,js,python,go,php&theme=dark" alt="TypeScript, JavaScript, Python, Go, PHP" /><br/>
+      <img src="https://skillicons.dev/icons?i=dart,lua,rust,java&theme=dark" alt="Dart, Lua, Rust, Java" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>📱 Mobile</h4>
-      <img src="https://skillicons.dev/icons?i=flutter&theme=dark" alt="Mobile" />
+      <img src="https://skillicons.dev/icons?i=flutter&theme=dark" alt="Flutter" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>⚙️ Backend &amp; Runtimes</h4>
-      <img src="https://skillicons.dev/icons?i=nodejs,deno&theme=dark" alt="Backend and runtimes" /><br/>
-      Hono.js
+      <img src="https://skillicons.dev/icons?i=nodejs,deno&theme=dark" alt="Node.js and Deno" /><br/>
+      <img src="https://cdn.simpleicons.org/hono/bb9af7" width="24" height="24" alt="Hono.js icon" /><br/>
     </td>
   </tr>
   <tr>
     <td width="250" align="center" valign="top">
       <h4>🧩 ORM &amp; ODM</h4>
-      <img src="https://skillicons.dev/icons?i=prisma,mongodb&theme=dark" alt="ORM and ODM" />
+      <img src="https://skillicons.dev/icons?i=prisma,mongodb&theme=dark" alt="Prisma and MongoDB" />
     </td>
     <td width="250" align="center" valign="top">
-      <h4>🗄️ Databases &amp; Query Languages</h4>
+      <h4>🗄️ Databases &amp; Query</h4>
       <img src="https://skillicons.dev/icons?i=postgres,mysql&theme=dark" alt="PostgreSQL and MySQL" /><br/>
-      SQL / PLpgSQL
+      <img src="https://cdn.simpleicons.org/postgresql/7aa2f7" width="22" height="22" alt="SQL and PLpgSQL icon" /><br/>
     </td>
     <td width="250" align="center" valign="top">
       <h4>☁️ Cloud &amp; BaaS</h4>
-      <img src="https://skillicons.dev/icons?i=supabase,firebase&theme=dark" alt="Cloud and BaaS" />
+      <img src="https://skillicons.dev/icons?i=supabase,firebase&theme=dark" alt="Supabase and Firebase" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>🔧 Dev Tools</h4>
-      <img src="https://skillicons.dev/icons?i=vscode,git,postman,pnpm&theme=dark" alt="Dev tools" />
+      <img src="https://skillicons.dev/icons?i=vscode,git,postman,pnpm&theme=dark" alt="VS Code, Git, Postman, pnpm" />
     </td>
   </tr>
   <tr>
@@ -96,9 +98,12 @@
     </td>
     <td width="250" align="center" valign="top">
       <h4>🧱 Templates</h4>
-      Go Template
+      <img src="https://cdn.simpleicons.org/go/7aa2f7" width="24" height="24" alt="Go Template icon" /><br/>
     </td>
-    <td width="250" align="center" valign="top"></td>
+    <td width="250" align="center" valign="top">
+      <h4>⚡ Focus</h4>
+      <sub>Full-Stack Web &amp; Cross-Platform</sub>
+    </td>
   </tr>
 </table>
 
@@ -118,7 +123,7 @@
     </td>
   </tr>
 </table>
-  
+
 <!--START_SECTION:waka-->
 
 ```txt
@@ -136,6 +141,3 @@ Go           6 hrs 49 mins         ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
 Lua          2 hrs 38 mins         ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱   00.09 %
 Rust         1 hr 48 mins          ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱   00.06 %
 Java         18 mins               ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱   00.01 %
-```
-
-<!--END_SECTION:waka-->
