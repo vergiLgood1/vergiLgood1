@@ -50,38 +50,55 @@
   <tr>
     <td width="250" align="center" valign="top">
       <h4>🎨 Frontend</h4>
-      <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind&theme=dark" alt="Frontend" />
+      <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,html,css&theme=dark" alt="Frontend" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>💻 Languages</h4>
-      <img src="https://skillicons.dev/icons?i=ts,js&theme=dark" alt="Languages" />
+      <img src="https://skillicons.dev/icons?i=ts,js,python,go,php,dart,lua,rust,java&theme=dark" alt="Programming languages" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>📱 Mobile</h4>
       <img src="https://skillicons.dev/icons?i=flutter&theme=dark" alt="Mobile" />
     </td>
     <td width="250" align="center" valign="top">
-      <h4>⚙️ Backend</h4>
-      <img src="https://skillicons.dev/icons?i=nodejs,deno&theme=dark" alt="Backend" />
+      <h4>⚙️ Backend &amp; Runtimes</h4>
+      <img src="https://skillicons.dev/icons?i=nodejs,deno&theme=dark" alt="Backend and runtimes" /><br/>
+      Hono.js
     </td>
   </tr>
   <tr>
     <td width="250" align="center" valign="top">
       <h4>🧩 ORM &amp; ODM</h4>
-      <img src="https://skillicons.dev/icons?i=prisma,mongodb&theme=dark" alt="ORM & ODM" />
+      <img src="https://skillicons.dev/icons?i=prisma,mongodb&theme=dark" alt="ORM and ODM" />
     </td>
     <td width="250" align="center" valign="top">
-      <h4>🗄️ Databases</h4>
-      <img src="https://skillicons.dev/icons?i=postgres,mysql&theme=dark" alt="Databases" />
+      <h4>🗄️ Databases &amp; Query Languages</h4>
+      <img src="https://skillicons.dev/icons?i=postgres,mysql&theme=dark" alt="PostgreSQL and MySQL" /><br/>
+      SQL / PLpgSQL
     </td>
     <td width="250" align="center" valign="top">
       <h4>☁️ Cloud &amp; BaaS</h4>
-      <img src="https://skillicons.dev/icons?i=supabase,firebase&theme=dark" alt="Cloud & BaaS" />
+      <img src="https://skillicons.dev/icons?i=supabase,firebase&theme=dark" alt="Cloud and BaaS" />
     </td>
     <td width="250" align="center" valign="top">
       <h4>🔧 Dev Tools</h4>
-      <img src="https://skillicons.dev/icons?i=vscode,git,postman,pnpm&theme=dark" alt="Dev Tools" />
+      <img src="https://skillicons.dev/icons?i=vscode,git,postman,pnpm&theme=dark" alt="Dev tools" />
     </td>
+  </tr>
+  <tr>
+    <td width="250" align="center" valign="top">
+      <h4>🤖 Scripting &amp; Automation</h4>
+      <img src="https://skillicons.dev/icons?i=bash,powershell&theme=dark" alt="Bash and PowerShell" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>📦 Containers</h4>
+      <img src="https://skillicons.dev/icons?i=docker&theme=dark" alt="Docker" />
+    </td>
+    <td width="250" align="center" valign="top">
+      <h4>🧱 Templates</h4>
+      Go Template
+    </td>
+    <td width="250" align="center" valign="top"></td>
   </tr>
 </table>
 
