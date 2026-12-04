@@ -39,8 +39,8 @@
 
 <div align="center">
   <p>
-    👋 Hi, I'm <b>Diyo</b> — an Information Technology student building full-stack web and cross-platform apps.<br/>
-    Currently focused on <b>TypeScript</b>, <b>Next.js</b>, and <b>Tailwind CSS</b>, with backend &amp; mobile experience in <b>Hono.js</b> and <b>Flutter</b>.
+    👋 Hey, I'm <b>Diyo</b> — software developer who loves building things across the full stack.<br/>
+    From crafting responsive web &amp; mobile apps with <b>TypeScript</b>, <b>Next.js</b>, and <b>Flutter</b> to wiring up APIs, databases, and automation scripts.
   </p>
 </div>
 
