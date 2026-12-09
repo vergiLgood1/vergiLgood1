@@ -113,7 +113,7 @@
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/vergiLgood1">
-        <img width="100%" alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=vergiLgood1&custom_title=GitHub%20Stats&show_icons=true&include_all_commits=true&count_private=true&theme=tokyo-night&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&icon_color=bb9af7&text_color=9aa5ce" />
+        <img width="100%" alt="GitHub Stats" src="./profile/stats.svg" />
       </a>
     </td>
     <td width="50%" align="center">
