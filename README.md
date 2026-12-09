@@ -118,7 +118,7 @@
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/vergiLgood1">
-        <img width="100%" title="GitHub Streak Stats" alt="Streak Stats" src="https://github-readme-streak-stats-api.vercel.app?user=vergiLgood1&theme=tokyonight&hide_border=true&dates=9aa5ce&sideLabels=7aa2f7&ring=7aa2f7&fire=7aa2f7" />
+        <img width="100%" title="GitHub Streak Stats" alt="Streak Stats" src="./profile/streak.svg" />
       </a>
     </td>
   </tr>

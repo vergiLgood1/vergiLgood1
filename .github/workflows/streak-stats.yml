@@ -28,7 +28,7 @@ jobs:
       - name: Generate streak stats
         uses: vergiLgood1/github-readme-streak-stats@main
         with:
-          options: user=${{ github.repository_owner }}&theme=tokyonight&hide_border=true&dates=9aa5ce&sideLabels=7aa2f7&ring=7aa2f7&fire=7aa2f7&disable_animations=true
+          options: user=${{ github.repository_owner }}&theme=tokyonight&hide_border=true&dates=9aa5ce&sideLabels=7aa2f7&ring=7aa2f7&fire=7aa2f7
           path: profile/streak.svg
           token: ${{ secrets.STREAK_STATS_TOKEN }}
 
