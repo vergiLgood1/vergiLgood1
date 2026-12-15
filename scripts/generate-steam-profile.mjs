@@ -1,9 +1,21 @@
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { writeFile } from "node:fs/promises";
+import { fitText, renderSvgTemplate, safeImageUrl } from "./profile-svg.mjs";
 
-const outputPath = "profile/steam.svg";
+const templatePath = new URL("../templates/steam.svg", import.meta.url);
+const outputPath = new URL("../profile/steam.svg", import.meta.url);
 const steamId = "76561199059422206";
+
+const personaStates = [
+  { status: "Offline", color: "#565f89" },
+  { status: "Online", color: "#9ece6a" },
+  { status: "Busy", color: "#f7768e" },
+  { status: "Away", color: "#e0af68" },
+  { status: "Snooze", color: "#bb9af7" },
+  { status: "Looking to trade", color: "#7aa2f7" },
+  { status: "Looking to play", color: "#7aa2f7" },
+];
 
 function requiredEnv(name) {
   const value = process.env[name];
@@ -13,67 +25,113 @@ function requiredEnv(name) {
   return value;
 }
 
-function escapeXml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
+function formatHours(minutes) {
+  const totalMinutes = Number(minutes);
+  return Number.isFinite(totalMinutes) && totalMinutes >= 0
+    ? `${(totalMinutes / 60).toFixed(1)}h`
+    : "Unavailable";
 }
 
-function fitText(value, maxLength = 36) {
-  const text = Array.from(value ?? "").join("");
-  return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
+function sumPlaytime(games, field) {
+  return games.reduce((sum, game) => {
+    const minutes = Number(game[field]);
+    return sum + (Number.isFinite(minutes) && minutes > 0 ? minutes : 0);
+  }, 0);
 }
 
-export function renderSteamCard(game) {
-  const gameName = escapeXml(game ? fitText(game.name) : "No recent games");
-  const hours = game
-    ? `${(game.playtime_2weeks / 60).toFixed(1)} hrs`
-    : "No recent activity";
+export function renderSteamCard(data, template) {
+  const replacements = {
+    username: fitText(data.username, 24),
+    avatar_url: safeImageUrl(data.avatarUrl),
+    status_color: data.statusColor,
+    status: fitText(data.status, 22),
+    level: data.level,
+    games_count: data.gamesCount,
+    total_playtime: data.totalPlaytime,
+    recent_game: fitText(data.recentGame, 38),
+    recent_playtime: data.recentPlaytime,
+    recent_game_count: data.recentGameCount,
+    steam_id: data.steamId,
+  };
 
-  return `<svg width="460" height="220" viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">Steam gaming profile</title>
-  <desc id="desc">Recently played game and playtime over the last two weeks</desc>
-  <rect x="1" y="1" width="458" height="218" rx="12" fill="#1a1b26" stroke="#34354a"/>
-  <circle cx="54" cy="54" r="24" fill="#7aa2f7"/>
-  <path d="M54 38V70M38 54H70" stroke="#1a1b26" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="54" cy="54" r="7" fill="#1a1b26"/>
-  <text x="94" y="48" fill="#9aa5ce" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">GAMING</text>
-  <text x="94" y="76" fill="#c0caf5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Steam</text>
-  <line x1="28" y1="104" x2="432" y2="104" stroke="#34354a"/>
-  <text x="28" y="136" fill="#9aa5ce" font-family="Arial, Helvetica, sans-serif" font-size="13">Recently played</text>
-  <text x="432" y="136" text-anchor="end" fill="#c0caf5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">${gameName}</text>
-  <text x="28" y="166" fill="#9aa5ce" font-family="Arial, Helvetica, sans-serif" font-size="13">Playtime (last 2 weeks)</text>
-  <text x="432" y="166" text-anchor="end" fill="#c0caf5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">${escapeXml(hours)}</text>
-  <text x="28" y="198" fill="#7aa2f7" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">UPDATED FROM STEAM</text>
-</svg>
-`;
+  return renderSvgTemplate(template, replacements);
 }
 
-async function getRecentlyPlayedGame() {
-  const params = new URLSearchParams({
-    key: requiredEnv("STEAM_API_KEY"),
-    steamid: steamId,
-    count: "1",
+async function steamGet(method, apiKey, params = {}) {
+  const query = new URLSearchParams({
+    key: apiKey,
+    ...params,
   });
-  const response = await fetch(
-    `https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?${params}`,
-  );
+  const response = await fetch(`https://api.steampowered.com/${method}?${query}`);
 
   if (!response.ok) {
-    throw new Error(`Steam recently played request failed with HTTP ${response.status}`);
+    throw new Error(`Steam ${method} request failed with HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
+export async function getSteamData() {
+  const apiKey = requiredEnv("STEAM_API_KEY");
+  const [summaryData, levelData, ownedGamesData, recentGamesData] = await Promise.all([
+    steamGet("ISteamUser/GetPlayerSummaries/v2/", apiKey, { steamids: steamId }),
+    steamGet("IPlayerService/GetSteamLevel/v1/", apiKey, { steamid: steamId }),
+    steamGet("IPlayerService/GetOwnedGames/v1/", apiKey, {
+      steamid: steamId,
+      include_appinfo: "false",
+      include_played_free_games: "true",
+    }),
+    steamGet("IPlayerService/GetRecentlyPlayedGames/v1/", apiKey, {
+      steamid: steamId,
+      count: "100",
+    }),
+  ]);
+
+  const player = summaryData.response?.players?.[0];
+  if (!player) {
+    throw new Error("Steam returned no player summary; check profile visibility and Steam ID");
   }
 
-  const data = await response.json();
-  return data.response?.games?.[0] ?? null;
+  const owned = ownedGamesData.response ?? {};
+  const ownedGames = Array.isArray(owned.games) ? owned.games : [];
+  const hasOwnedGames = Number.isFinite(owned.game_count);
+  const recent = recentGamesData.response ?? {};
+  const recentGames = Array.isArray(recent.games) ? recent.games : [];
+  const recentGameCount = Number.isFinite(recent.total_count)
+    ? recent.total_count
+    : recentGames.length;
+  const state = personaStates[Number(player.personastate)] ?? {
+    status: "Unknown",
+    color: "#565f89",
+  };
+
+  return {
+    username: player.personaname || "Steam user",
+    avatarUrl: player.avatarfull || "",
+    statusColor: state.color,
+    status: state.status,
+    level: Number.isFinite(levelData.response?.player_level)
+      ? levelData.response.player_level
+      : "Unavailable",
+    gamesCount: hasOwnedGames ? owned.game_count : "Private",
+    totalPlaytime: hasOwnedGames
+      ? formatHours(sumPlaytime(ownedGames, "playtime_forever"))
+      : "Private",
+    recentGame: recentGames[0]?.name || "No recent games",
+    recentPlaytime: recentGameCount
+      ? `${formatHours(sumPlaytime(recentGames, "playtime_2weeks"))} in the last 2 weeks`
+      : "No recent activity in the last 2 weeks",
+    recentGameCount,
+    steamId,
+  };
 }
 
 export async function generateSteamProfile() {
-  const game = await getRecentlyPlayedGame();
-  await writeFile(outputPath, renderSteamCard(game));
-  console.log(`Updated ${outputPath}`);
+  const [data, template] = await Promise.all([
+    getSteamData(),
+    readFile(templatePath, "utf8"),
+  ]);
+  await writeFile(outputPath, renderSteamCard(data, template), "utf8");
+  console.log("Updated profile/steam.svg");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -9,6 +9,8 @@ on:
     paths:
       - ".github/workflows/spotify-profile.yml"
       - "scripts/generate-spotify-profile.mjs"
+      - "scripts/profile-svg.mjs"
+      - "templates/spotify.svg"
   workflow_dispatch:
 
 permissions:

@@ -9,6 +9,8 @@ on:
     paths:
       - ".github/workflows/steam-profile.yml"
       - "scripts/generate-steam-profile.mjs"
+      - "scripts/profile-svg.mjs"
+      - "templates/steam.svg"
   workflow_dispatch:
 
 permissions:
