@@ -78,7 +78,21 @@ async function getAccessToken() {
   });
 
   if (!response.ok) {
-    throw new Error(`Spotify token refresh failed with HTTP ${response.status}`);
+    const body = await response.text();
+    let detail = "OAuth server returned an error response";
+    if (body) {
+      try {
+        const error = JSON.parse(body);
+        const code = typeof error.error === "string" ? error.error : "";
+        const description = typeof error.error_description === "string"
+          ? error.error_description
+          : "";
+        detail = [code, description].filter(Boolean).join(": ") || detail;
+      } catch {
+        detail = "OAuth server returned a non-JSON error response";
+      }
+    }
+    throw new Error(`Spotify token refresh failed with HTTP ${response.status}: ${detail}`);
   }
 
   const data = await response.json();

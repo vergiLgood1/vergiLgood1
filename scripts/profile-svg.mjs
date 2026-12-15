@@ -15,6 +15,12 @@ export function fitText(value, maxLength) {
 export function safeImageUrl(value) {
   if (!value) return "";
 
+  if (value.startsWith("data:")) {
+    return /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/]+={0,2}$/i.test(value)
+      ? value
+      : "";
+  }
+
   try {
     const url = new URL(value);
     return url.protocol === "https:" ? url.href : "";

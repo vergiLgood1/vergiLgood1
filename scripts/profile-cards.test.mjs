@@ -105,10 +105,35 @@ test("Spotify generator fetches every data section and handles no active playbac
   }
 });
 
+test("Spotify token refresh reports OAuth errors without exposing credentials", async () => {
+  const restoreEnv = setTestEnv({
+    SPOTIFY_CLIENT_ID: "test-client",
+    SPOTIFY_CLIENT_SECRET: "test-secret",
+    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
+  });
+  const fetchMock = mock.method(globalThis, "fetch", async () => jsonResponse({
+    error: "invalid_grant",
+    error_description: "Invalid refresh token",
+  }, 400));
+
+  try {
+    await assert.rejects(getSpotifyData(), (error) => {
+      assert.match(error.message, /HTTP 400/);
+      assert.match(error.message, /invalid_grant/);
+      assert.match(error.message, /Invalid refresh token/);
+      assert.doesNotMatch(error.message, /test-secret|test-refresh-token/);
+      return true;
+    });
+  } finally {
+    fetchMock.mock.restore();
+    restoreEnv();
+  }
+});
+
 test("Steam generator fills profile statistics and escapes API values", () => {
   const svg = renderSteamCard({
     username: "Player <One> & Co",
-    avatarUrl: "https://avatars.steamstatic.com/avatar.jpg?a=1&b=2",
+    avatarUrl: "data:image/jpeg;base64,AQIDBA==",
     statusColor: "#9ece6a",
     status: "Online",
     level: 23,
@@ -122,7 +147,7 @@ test("Steam generator fills profile statistics and escapes API values", () => {
 
   assert.match(svg, /Player &lt;One&gt; &amp; Co/);
   assert.match(svg, /Game &lt;One&gt;/);
-  assert.match(svg, /href="https:\/\/avatars\.steamstatic\.com\/avatar\.jpg\?a=1&amp;b=2"/);
+  assert.match(svg, /href="data:image\/jpeg;base64,AQIDBA=="/);
   assert.match(svg, /812\.4h/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });
@@ -134,6 +159,11 @@ test("Steam generator aggregates account and recent-play data", async () => {
     const url = new URL(input);
     requestedUrls.push(url);
 
+    if (url.hostname === "avatars.steamstatic.com") {
+      return new Response(new Uint8Array([1, 2, 3, 4]), {
+        headers: { "content-type": "image/jpeg" },
+      });
+    }
     if (url.pathname.endsWith("/ISteamUser/GetPlayerSummaries/v2/")) {
       return jsonResponse({
         response: {
@@ -177,8 +207,11 @@ test("Steam generator aggregates account and recent-play data", async () => {
     assert.equal(data.recentGame, "Recent Game");
     assert.equal(data.recentPlaytime, "1.5h in the last 2 weeks");
     assert.equal(data.recentGameCount, 1);
-    assert.equal(requestedUrls.length, 4);
-    assert.ok(requestedUrls.every((url) => url.searchParams.get("key") === "test-steam-key"));
+    assert.equal(data.avatarUrl, "data:image/jpeg;base64,AQIDBA==");
+    const apiUrls = requestedUrls.filter((url) => url.hostname === "api.steampowered.com");
+    assert.equal(apiUrls.length, 4);
+    assert.ok(apiUrls.every((url) => url.searchParams.get("key") === "test-steam-key"));
+    assert.ok(requestedUrls.some((url) => url.hostname === "avatars.steamstatic.com"));
   } finally {
     fetchMock.mock.restore();
     restoreEnv();

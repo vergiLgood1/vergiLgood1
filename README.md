@@ -148,14 +148,12 @@ Java         18 mins               ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="https://open.spotify.com/user/ea4f7f4r2oouzd9bdjl88t440">
-        <img src="./assets/spotify.svg" width="32" height="32" alt="Spotify icon" />
+        <img
+          src="./profile/spotify.svg"
+          width="100%"
+          alt="Spotify listening profile"
+        />
       </a>
-      <br />
-      <img
-        src="./profile/spotify.svg"
-        width="100%"
-        alt="Spotify listening profile"
-      />
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://steamcommunity.com/id/yodev1/">

@@ -6,6 +6,11 @@ import { fitText, renderSvgTemplate, safeImageUrl } from "./profile-svg.mjs";
 const templatePath = new URL("../templates/steam.svg", import.meta.url);
 const outputPath = new URL("../profile/steam.svg", import.meta.url);
 const steamId = "76561199059422206";
+const maxAvatarBytes = 1_000_000;
+const steamAvatarHosts = new Set([
+  "avatars.steamstatic.com",
+  "avatars.akamai.steamstatic.com",
+]);
 
 const personaStates = [
   { status: "Offline", color: "#565f89" },
@@ -70,6 +75,38 @@ async function steamGet(method, apiKey, params = {}) {
   return response.json();
 }
 
+async function embedSteamAvatar(avatarUrl) {
+  const imageUrl = safeImageUrl(avatarUrl);
+  if (!imageUrl) return "";
+
+  const { hostname } = new URL(imageUrl);
+  if (!steamAvatarHosts.has(hostname)) {
+    throw new Error("Steam returned an unsupported avatar host");
+  }
+
+  const response = await fetch(imageUrl);
+  if (!response.ok) {
+    throw new Error(`Steam avatar request failed with HTTP ${response.status}`);
+  }
+
+  const contentType = response.headers.get("content-type")?.split(";")[0].toLowerCase();
+  if (!["image/jpeg", "image/png", "image/webp"].includes(contentType)) {
+    throw new Error("Steam avatar response was not a supported image");
+  }
+
+  const contentLength = Number(response.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > maxAvatarBytes) {
+    throw new Error("Steam avatar image exceeded the 1 MB limit");
+  }
+
+  const image = Buffer.from(await response.arrayBuffer());
+  if (image.length === 0 || image.length > maxAvatarBytes) {
+    throw new Error("Steam avatar image was empty or exceeded the 1 MB limit");
+  }
+
+  return `data:${contentType};base64,${image.toString("base64")}`;
+}
+
 export async function getSteamData() {
   const apiKey = requiredEnv("STEAM_API_KEY");
   const [summaryData, levelData, ownedGamesData, recentGamesData] = await Promise.all([
@@ -90,6 +127,11 @@ export async function getSteamData() {
   if (!player) {
     throw new Error("Steam returned no player summary; check profile visibility and Steam ID");
   }
+  const avatarUrl = await embedSteamAvatar(
+    [player.avatarfull, player.avatarmedium, player.avatar]
+      .map(safeImageUrl)
+      .find(Boolean),
+  );
 
   const owned = ownedGamesData.response ?? {};
   const ownedGames = Array.isArray(owned.games) ? owned.games : [];
@@ -106,7 +148,7 @@ export async function getSteamData() {
 
   return {
     username: player.personaname || "Steam user",
-    avatarUrl: player.avatarfull || "",
+    avatarUrl,
     statusColor: state.color,
     status: state.status,
     level: Number.isFinite(levelData.response?.player_level)
