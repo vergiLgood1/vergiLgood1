@@ -30,9 +30,6 @@
   <a href="mailto:diyo.anggaraa@gmail.com">
     <img src="https://img.shields.io/badge/Email-7aa2f7?style=for-the-badge&logo=gmail&logoColor=1a1b26" alt="Email" />
   </a>
-  <a href="https://steamcommunity.com/id/vergiLgood1">
-    <img src="https://img.shields.io/badge/Steam-bb9af7?style=for-the-badge&logo=steam&logoColor=1a1b26" alt="Steam" />
-  </a>
 </p>
 
 <br/>
@@ -119,6 +116,28 @@
     <td width="50%" align="center">
       <a href="https://github.com/vergiLgood1">
         <img width="100%" title="GitHub Streak Stats" alt="Streak Stats" src="./profile/streak.svg" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+## Personal Profiles
+
+Spotify dan Steam profile cards diperbarui otomatis oleh GitHub Actions. Tambahkan
+`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, dan
+`STEAM_API_KEY` di **Settings → Secrets and variables → Actions**. Spotify harus
+diotorisasi dengan scope `user-top-read` dan `user-read-recently-played`.
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://open.spotify.com/user/ea4f7f4r2oouzd9bdjl88t440">
+        <img width="100%" alt="Spotify profile setup" src="./profile/spotify.svg" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://steamcommunity.com/id/yodev1/">
+        <img width="100%" alt="Steam profile" src="./profile/steam.svg" />
       </a>
     </td>
   </tr>

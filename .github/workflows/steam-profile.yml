@@ -1,0 +1,48 @@
+name: Update Steam profile
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/steam-profile.yml"
+      - "scripts/generate-steam-profile.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-profile
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Generate Steam profile card
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+        run: node scripts/generate-steam-profile.mjs
+
+      - name: Commit profile card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/steam.svg
+          if git diff --cached --quiet; then
+            echo "Steam profile card is unchanged"
+          else
+            git commit -m "chore: update Steam profile"
+            git push
+          fi
