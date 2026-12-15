@@ -57,6 +57,8 @@ test("ListenBrainz data fills the profile template and escapes values", () => {
   assert.match(svg, /Artist &amp; Band/);
   assert.match(svg, /LISTENED NOV 14, 22:13 UTC/);
   assert.match(svg, /10 LISTENS/);
+  assert.doesNotMatch(svg, /<linearGradient\b|url\(#background\)/);
+  assert.match(svg, /fill="#1a1b26"/);
   assert.match(svg, /href=""/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });
