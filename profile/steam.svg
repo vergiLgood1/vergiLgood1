@@ -47,14 +47,14 @@
 
   <line x1="28" y1="198" x2="492" y2="198" stroke="#414868"/>
 
-  <!-- Recently Played -->
-  <text x="28" y="222" fill="#7aa2f7" font-size="11" font-weight="bold" font-family="Arial">RECENTLY PLAYED</text>
+  <!-- Most Recently Played -->
+  <text x="28" y="222" fill="#7aa2f7" font-size="11" font-weight="bold" font-family="Arial">LAST PLAYED</text>
 
-  <text x="28" y="251" fill="#c0caf5" font-size="15" font-weight="bold" font-family="Arial">No recent games</text>
+  <text x="28" y="251" fill="#c0caf5" font-size="15" font-weight="bold" font-family="Arial">Wuthering Waves</text>
 
-  <text x="28" y="272" fill="#9aa5ce" font-size="11" font-family="Arial">No recent activity in the last 2 weeks</text>
+  <text x="28" y="272" fill="#9aa5ce" font-size="11" font-family="Arial">Last played Sep 15, 2026</text>
 
-  <text x="492" y="251" fill="#9aa5ce" font-size="11" text-anchor="end" font-family="Arial">0 games tracked</text>
+  <text x="492" y="251" fill="#9aa5ce" font-size="11" text-anchor="end" font-family="Arial">12 games played</text>
 
   <line x1="28" y1="291" x2="492" y2="291" stroke="#414868"/>
 
