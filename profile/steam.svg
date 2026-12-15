@@ -4,18 +4,13 @@
   <desc id="desc">Steam profile and gaming statistics</desc>
 
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="390" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1a1b26"/>
-      <stop offset="1" stop-color="#24283b"/>
-    </linearGradient>
-
     <clipPath id="avatar">
       <rect x="28" y="28" width="76" height="76" rx="14"/>
     </clipPath>
   </defs>
 
   <!-- Background -->
-  <rect x="1" y="1" width="518" height="388" rx="14" fill="url(#bg)" stroke="#414868"/>
+  <rect x="1" y="1" width="518" height="388" rx="14" fill="#1a1b26" stroke="#414868"/>
 
   <!-- Header -->
   <g clip-path="url(#avatar)">

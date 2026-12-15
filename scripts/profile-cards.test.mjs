@@ -295,6 +295,8 @@ test("Steam generator fills profile statistics and escapes API values", () => {
   assert.match(svg, /href="data:image\/jpeg;base64,AQIDBA=="/);
   assert.match(svg, /812\.4h/);
   assert.match(svg, /45\.0h/);
+  assert.doesNotMatch(svg, /<linearGradient\b|url\(#bg\)/);
+  assert.match(svg, /fill="#1a1b26"/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });
 
