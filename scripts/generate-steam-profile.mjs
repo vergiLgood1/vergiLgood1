@@ -44,6 +44,45 @@ function sumPlaytime(games, field) {
   }, 0);
 }
 
+function getLastPlayedActivity(games) {
+  let latest = null;
+  let gamesWithHistory = 0;
+
+  for (const game of games) {
+    const timestamp = Number(game.rtime_last_played);
+    if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
+
+    gamesWithHistory += 1;
+    if (!latest || timestamp > latest.timestamp) {
+      latest = { game, timestamp };
+    }
+  }
+
+  if (!latest) {
+    return {
+      lastPlayedGame: "No recorded play activity",
+      lastPlayedAt: "No last-played date available",
+      gamesWithHistory,
+    };
+  }
+
+  const date = new Date(latest.timestamp * 1000);
+  const formattedDate = Number.isNaN(date.getTime())
+    ? "date unavailable"
+    : new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
+
+  return {
+    lastPlayedGame: latest.game.name || `App ${latest.game.appid ?? "unknown"}`,
+    lastPlayedAt: `Last played ${formattedDate}`,
+    gamesWithHistory,
+  };
+}
+
 export function renderSteamCard(data, template) {
   const replacements = {
     username: fitText(data.username, 24),
@@ -53,9 +92,9 @@ export function renderSteamCard(data, template) {
     level: data.level,
     games_count: data.gamesCount,
     total_playtime: data.totalPlaytime,
-    recent_game: fitText(data.recentGame, 38),
-    recent_playtime: data.recentPlaytime,
-    recent_game_count: data.recentGameCount,
+    last_played_game: fitText(data.lastPlayedGame, 38),
+    last_played_at: data.lastPlayedAt,
+    games_with_history: data.gamesWithHistory,
     steam_id: data.steamId,
   };
 
@@ -109,17 +148,13 @@ async function embedSteamAvatar(avatarUrl) {
 
 export async function getSteamData() {
   const apiKey = requiredEnv("STEAM_API_KEY");
-  const [summaryData, levelData, ownedGamesData, recentGamesData] = await Promise.all([
+  const [summaryData, levelData, ownedGamesData] = await Promise.all([
     steamGet("ISteamUser/GetPlayerSummaries/v2/", apiKey, { steamids: steamId }),
     steamGet("IPlayerService/GetSteamLevel/v1/", apiKey, { steamid: steamId }),
     steamGet("IPlayerService/GetOwnedGames/v1/", apiKey, {
       steamid: steamId,
-      include_appinfo: "false",
+      include_appinfo: "true",
       include_played_free_games: "true",
-    }),
-    steamGet("IPlayerService/GetRecentlyPlayedGames/v1/", apiKey, {
-      steamid: steamId,
-      count: "100",
     }),
   ]);
 
@@ -136,11 +171,7 @@ export async function getSteamData() {
   const owned = ownedGamesData.response ?? {};
   const ownedGames = Array.isArray(owned.games) ? owned.games : [];
   const hasOwnedGames = Number.isFinite(owned.game_count);
-  const recent = recentGamesData.response ?? {};
-  const recentGames = Array.isArray(recent.games) ? recent.games : [];
-  const recentGameCount = Number.isFinite(recent.total_count)
-    ? recent.total_count
-    : recentGames.length;
+  const activity = getLastPlayedActivity(ownedGames);
   const state = personaStates[Number(player.personastate)] ?? {
     status: "Unknown",
     color: "#565f89",
@@ -158,11 +189,7 @@ export async function getSteamData() {
     totalPlaytime: hasOwnedGames
       ? formatHours(sumPlaytime(ownedGames, "playtime_forever"))
       : "Private",
-    recentGame: recentGames[0]?.name || "No recent games",
-    recentPlaytime: recentGameCount
-      ? `${formatHours(sumPlaytime(recentGames, "playtime_2weeks"))} in the last 2 weeks`
-      : "No recent activity in the last 2 weeks",
-    recentGameCount,
+    ...activity,
     steamId,
   };
 }

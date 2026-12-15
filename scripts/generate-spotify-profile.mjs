@@ -6,6 +6,8 @@ import { fitText, renderSvgTemplate, safeImageUrl } from "./profile-svg.mjs";
 const templatePath = new URL("../templates/spotify.svg", import.meta.url);
 const outputPath = new URL("../profile/spotify.svg", import.meta.url);
 const progressBarWidth = 342;
+const maxGetAttempts = 3;
+const retryableStatuses = new Set([429, 500, 502, 503, 504]);
 
 function requiredEnv(name) {
   const value = process.env[name];
@@ -103,15 +105,34 @@ async function getAccessToken() {
 }
 
 async function spotifyGet(endpoint, accessToken) {
-  const response = await fetch(`https://api.spotify.com/v1/${endpoint}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
+  for (let attempt = 0; attempt < maxGetAttempts; attempt += 1) {
+    const response = await fetch(`https://api.spotify.com/v1/${endpoint}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
 
-  if (response.status === 204) return null;
-  if (!response.ok) {
-    throw new Error(`Spotify ${endpoint} request failed with HTTP ${response.status}`);
+    if (response.status === 204) return null;
+    if (response.ok) return response.json();
+
+    if (!retryableStatuses.has(response.status) || attempt === maxGetAttempts - 1) {
+      throw new Error(
+        `Spotify ${endpoint} request failed with HTTP ${response.status} after ${attempt + 1} attempt(s)`,
+      );
+    }
+
+    const retryAfter = response.headers.get("retry-after");
+    const retryAfterSeconds = Number(retryAfter);
+    const retryAt = Date.parse(retryAfter ?? "");
+    const delay = Number.isFinite(retryAfterSeconds) && retryAfter !== null
+      ? Math.min(Math.max(0, retryAfterSeconds * 1000), 30_000)
+      : Number.isFinite(retryAt)
+        ? Math.min(Math.max(0, retryAt - Date.now()), 30_000)
+        : Math.min(1000 * 2 ** attempt, 10_000);
+
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, delay));
   }
-  return response.json();
+
+  throw new Error(`Spotify ${endpoint} request failed after ${maxGetAttempts} attempts`);
 }
 
 export async function getSpotifyData() {

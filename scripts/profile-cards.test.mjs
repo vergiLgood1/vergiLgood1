@@ -105,6 +105,93 @@ test("Spotify generator fetches every data section and handles no active playbac
   }
 });
 
+test("Spotify generator retries a temporary 503 response", async () => {
+  const restoreEnv = setTestEnv({
+    SPOTIFY_CLIENT_ID: "test-client",
+    SPOTIFY_CLIENT_SECRET: "test-secret",
+    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
+  });
+  let topTrackRequests = 0;
+  const fetchMock = mock.method(globalThis, "fetch", async (input) => {
+    const url = new URL(input);
+
+    if (url.hostname === "accounts.spotify.com") {
+      return jsonResponse({ access_token: "test-access-token" });
+    }
+    if (url.pathname === "/v1/me") return jsonResponse({ display_name: "Listener" });
+    if (url.pathname === "/v1/me/top/artists") return jsonResponse({ items: [] });
+    if (url.pathname === "/v1/me/top/tracks") {
+      topTrackRequests += 1;
+      if (topTrackRequests === 1) {
+        return new Response("Temporary outage", {
+          status: 503,
+          headers: { "retry-after": "0" },
+        });
+      }
+      return jsonResponse({ items: [{ name: "Recovered track" }] });
+    }
+    if (url.pathname === "/v1/me/player/currently-playing") {
+      return new Response(null, { status: 204 });
+    }
+    if (url.pathname === "/v1/me/player/recently-played") {
+      return jsonResponse({ items: [] });
+    }
+    throw new Error(`Unexpected Spotify request: ${url.pathname}`);
+  });
+
+  try {
+    const data = await getSpotifyData();
+    assert.equal(data.topTrackCount, 1);
+    assert.equal(topTrackRequests, 2);
+  } finally {
+    fetchMock.mock.restore();
+    restoreEnv();
+  }
+});
+
+test("Spotify generator bounds retries when a 503 persists", async () => {
+  const restoreEnv = setTestEnv({
+    SPOTIFY_CLIENT_ID: "test-client",
+    SPOTIFY_CLIENT_SECRET: "test-secret",
+    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
+  });
+  let topTrackRequests = 0;
+  const fetchMock = mock.method(globalThis, "fetch", async (input) => {
+    const url = new URL(input);
+
+    if (url.hostname === "accounts.spotify.com") {
+      return jsonResponse({ access_token: "test-access-token" });
+    }
+    if (url.pathname === "/v1/me") return jsonResponse({ display_name: "Listener" });
+    if (url.pathname === "/v1/me/top/artists") return jsonResponse({ items: [] });
+    if (url.pathname === "/v1/me/top/tracks") {
+      topTrackRequests += 1;
+      return new Response("Temporary outage", {
+        status: 503,
+        headers: { "retry-after": "0" },
+      });
+    }
+    if (url.pathname === "/v1/me/player/currently-playing") {
+      return new Response(null, { status: 204 });
+    }
+    if (url.pathname === "/v1/me/player/recently-played") {
+      return jsonResponse({ items: [] });
+    }
+    throw new Error(`Unexpected Spotify request: ${url.pathname}`);
+  });
+
+  try {
+    await assert.rejects(
+      getSpotifyData(),
+      /Spotify me\/top\/tracks\?limit=10&time_range=short_term request failed with HTTP 503 after 3 attempt/,
+    );
+    assert.equal(topTrackRequests, 3);
+  } finally {
+    fetchMock.mock.restore();
+    restoreEnv();
+  }
+});
+
 test("Spotify token refresh reports OAuth errors without exposing credentials", async () => {
   const restoreEnv = setTestEnv({
     SPOTIFY_CLIENT_ID: "test-client",
@@ -139,9 +226,9 @@ test("Steam generator fills profile statistics and escapes API values", () => {
     level: 23,
     gamesCount: 47,
     totalPlaytime: "812.4h",
-    recentGame: "Game <One>",
-    recentPlaytime: "4.5h in the last 2 weeks",
-    recentGameCount: 3,
+    lastPlayedGame: "Game <One>",
+    lastPlayedAt: "Last played Nov 15, 2026",
+    gamesWithHistory: 3,
     steamId: "76561199059422206",
   }, steamTemplate);
 
@@ -182,15 +269,18 @@ test("Steam generator aggregates account and recent-play data", async () => {
       return jsonResponse({
         response: {
           game_count: 2,
-          games: [{ playtime_forever: 180 }, { playtime_forever: 60 }],
-        },
-      });
-    }
-    if (url.pathname.endsWith("/IPlayerService/GetRecentlyPlayedGames/v1/")) {
-      return jsonResponse({
-        response: {
-          total_count: 1,
-          games: [{ name: "Recent Game", playtime_2weeks: 90 }],
+          games: [
+            {
+              name: "Recent Game",
+              playtime_forever: 180,
+              rtime_last_played: Date.parse("2026-11-15T00:00:00Z") / 1000,
+            },
+            {
+              name: "Older Game",
+              playtime_forever: 60,
+              rtime_last_played: Date.parse("2026-09-01T00:00:00Z") / 1000,
+            },
+          ],
         },
       });
     }
@@ -204,13 +294,18 @@ test("Steam generator aggregates account and recent-play data", async () => {
     assert.equal(data.level, 12);
     assert.equal(data.gamesCount, 2);
     assert.equal(data.totalPlaytime, "4.0h");
-    assert.equal(data.recentGame, "Recent Game");
-    assert.equal(data.recentPlaytime, "1.5h in the last 2 weeks");
-    assert.equal(data.recentGameCount, 1);
+    assert.equal(data.lastPlayedGame, "Recent Game");
+    assert.equal(data.lastPlayedAt, "Last played Nov 15, 2026");
+    assert.equal(data.gamesWithHistory, 2);
     assert.equal(data.avatarUrl, "data:image/jpeg;base64,AQIDBA==");
     const apiUrls = requestedUrls.filter((url) => url.hostname === "api.steampowered.com");
-    assert.equal(apiUrls.length, 4);
+    assert.equal(apiUrls.length, 3);
     assert.ok(apiUrls.every((url) => url.searchParams.get("key") === "test-steam-key"));
+    assert.ok(apiUrls.some((url) =>
+      url.pathname.endsWith("/IPlayerService/GetOwnedGames/v1/")
+      && url.searchParams.get("include_appinfo") === "true"));
+    assert.ok(apiUrls.every((url) =>
+      !url.pathname.endsWith("/IPlayerService/GetRecentlyPlayedGames/v1/")));
     assert.ok(requestedUrls.some((url) => url.hostname === "avatars.steamstatic.com"));
   } finally {
     fetchMock.mock.restore();
