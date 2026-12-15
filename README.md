@@ -121,28 +121,6 @@
   </tr>
 </table>
 
-## Personal Profiles
-
-Spotify dan Steam profile cards diperbarui otomatis oleh GitHub Actions. Tambahkan
-`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, dan
-`STEAM_API_KEY` di **Settings → Secrets and variables → Actions**. Spotify harus
-diotorisasi dengan scope `user-top-read` dan `user-read-recently-played`.
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://open.spotify.com/user/ea4f7f4r2oouzd9bdjl88t440">
-        <img width="100%" alt="Spotify profile setup" src="./profile/spotify.svg" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://steamcommunity.com/id/yodev1/">
-        <img width="100%" alt="Steam profile" src="./profile/steam.svg" />
-      </a>
-    </td>
-  </tr>
-</table>
-
 <!--START_SECTION:waka-->
 
 ```txt
@@ -160,3 +138,33 @@ Go           6 hrs 49 mins         ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
 Lua          2 hrs 38 mins         ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱   00.09 %
 Rust         1 hr 48 mins          ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱   00.06 %
 Java         18 mins               ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱   00.01 %
+```
+<!--END_SECTION:waka-->
+
+## Beyond Code
+
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://open.spotify.com/user/ea4f7f4r2oouzd9bdjl88t440">
+        <img src="./assets/spotify.svg" width="32" height="32" alt="Spotify icon" />
+      </a>
+      <br />
+      <img
+        src="./profile/spotify.svg"
+        width="100%"
+        alt="Spotify listening profile"
+      />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://steamcommunity.com/id/yodev1/">
+        <img
+          src="./profile/steam.svg"
+          width="100%"
+          alt="Steam profile"
+        />
+      </a>
+    </td>
+  </tr>
+</table>
