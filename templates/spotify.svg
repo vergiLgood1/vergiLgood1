@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390" fill="none" role="img" aria-labelledby="title desc">
 
-  <title id="title">Spotify Listening Dashboard - {{display_name}}</title>
+  <title id="title">Spotify Listening Profile - {{display_name}}</title>
   <desc id="desc">
-    Spotify listening activity, currently playing,
-    top artist and recently played tracks.
+    Listening activity from ListenBrainz, top artist,
+    and recently played tracks.
   </desc>
 
   <defs>
@@ -37,7 +37,7 @@
 <circle cx="39" cy="25" r="7" fill="#7aa2f7"/>
 
 <text x="54" y="29" fill="#7aa2f7" font-family="Arial" font-size="11" font-weight="bold" letter-spacing="1.5">
-    SPOTIFY LISTENING DASHBOARD
+    LISTENBRAINZ LISTENING PROFILE
   </text>
 
 <text x="492" y="29" fill="#9aa5ce" font-family="Arial" font-size="10" text-anchor="end">
@@ -47,7 +47,7 @@
 <line x1="28" y1="43" x2="492" y2="43" stroke="#414868"/>
 
 
-  <!-- Currently Playing -->
+  <!-- Latest Listen -->
 <rect x="28" y="58" width="104" height="104" rx="10" fill="#34354a"/>
 
   <g clip-path="url(#albumCover)">
@@ -56,7 +56,7 @@
   </g>
 
 <text x="154" y="72" fill="#7aa2f7" font-family="Arial" font-size="10" font-weight="bold">
-    {{playback_status}}
+    {{listen_label}}
   </text>
 
 <text x="154" y="98" fill="#c0caf5" font-family="Arial" font-size="20" font-weight="bold">
@@ -67,23 +67,12 @@
     {{artist_name}}
   </text>
 
-<text x="154" y="141" fill="#787f9e" font-family="Arial" font-size="11">
+<text x="154" y="141" fill="#9aa5ce" font-family="Arial" font-size="11">
     {{album_name}}
   </text>
 
-<!-- Playback Progress -->
-<rect x="154" y="163" width="338" height="4" rx="2" fill="#414868"/>
-
-
-<rect x="154" y="163" width="{{progress_width}}" height="4" rx="2" fill="#7aa2f7"/>
-
-
-<text x="154" y="182" fill="#9aa5ce" font-family="Arial" font-size="10">
-    {{progress_time}}
-  </text>
-
-<text x="492" y="182" fill="#9aa5ce" font-family="Arial" font-size="10" text-anchor="end">
-    {{duration}}
+<text x="154" y="164" fill="#9aa5ce" font-family="Arial" font-size="10">
+    {{listen_time}}
   </text>
 
 <line x1="28" y1="202" x2="492" y2="202" stroke="#414868"/>
@@ -98,13 +87,13 @@
     {{top_artist}}
   </text>
 
-<!-- Top Tracks -->
+<!-- Top Artist Listen Count -->
 <text x="492" y="225" fill="#9aa5ce" font-family="Arial" font-size="10" text-anchor="end">
-    TOP TRACKS · {{time_range}}
+    TOP ARTIST · {{time_range}}
   </text>
 
 <text x="492" y="247" fill="#c0caf5" font-family="Arial" font-size="13" font-weight="bold" text-anchor="end">
-    {{top_track_count}} TRACKS
+    {{top_artist_listens}} LISTENS
   </text>
 
 <line x1="28" y1="265" x2="492" y2="265" stroke="#414868"/>

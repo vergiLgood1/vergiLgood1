@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test, { mock } from "node:test";
-import { getSpotifyData, renderSpotifyCard } from "./generate-spotify-profile.mjs";
+import {
+  getListenBrainzData,
+  renderSpotifyCard,
+} from "./generate-spotify-profile.mjs";
 import { getSteamData, renderSteamCard } from "./generate-steam-profile.mjs";
 
 const spotifyTemplate = await readFile(new URL("../templates/spotify.svg", import.meta.url), "utf8");
@@ -25,19 +28,18 @@ function setTestEnv(values) {
   };
 }
 
-test("Spotify generator fills the dashboard template and escapes API values", () => {
+test("ListenBrainz data fills the profile template and escapes values", () => {
   const svg = renderSpotifyCard({
     displayName: "Diyo & <Friends>",
     albumImage: "https://i.scdn.co/image/cover?a=1&b=2",
-    playbackStatus: "NOW PLAYING",
+    listenLabel: "LATEST LISTEN",
     trackName: "Track <One>",
     artistName: "Artist & Band",
     albumName: "Album",
-    progressWidth: 120.5,
-    progressTime: "1:23",
-    duration: "3:45",
+    listenTime: "LISTENED NOV 14, 22:13 UTC",
     topArtist: "Top Artist",
-    topTrackCount: 10,
+    topArtistListens: 10,
+    topArtistRange: "LAST MONTH",
     recent1: {
       image: "javascript:alert(1)",
       track: "Recent Track",
@@ -53,162 +55,207 @@ test("Spotify generator fills the dashboard template and escapes API values", ()
   assert.match(svg, /Diyo &amp; &lt;Friends&gt;/);
   assert.match(svg, /Track &lt;One&gt;/);
   assert.match(svg, /Artist &amp; Band/);
-  assert.match(svg, /width="120\.5"/);
+  assert.match(svg, /LISTENED NOV 14, 22:13 UTC/);
+  assert.match(svg, /10 LISTENS/);
   assert.match(svg, /href=""/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });
 
-test("Spotify generator fetches every data section and handles no active playback", async () => {
-  const restoreEnv = setTestEnv({
-    SPOTIFY_CLIENT_ID: "test-client",
-    SPOTIFY_CLIENT_SECRET: "test-secret",
-    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
-  });
+test("ListenBrainz generator fetches recent listens and monthly top artist", async () => {
+  const restoreEnv = setTestEnv({ LISTENBRAINZ_USERNAME: "yo dev" });
   const requestedUrls = [];
-  const fetchMock = mock.method(globalThis, "fetch", async (input) => {
+  const requestHeaders = [];
+  const fetchMock = mock.method(globalThis, "fetch", async (input, options) => {
     const url = new URL(input);
     requestedUrls.push(url);
+    requestHeaders.push({ hostname: url.hostname, headers: options?.headers });
 
-    if (url.hostname === "accounts.spotify.com") {
-      return jsonResponse({ access_token: "test-access-token" });
+    if (
+      url.pathname === "/1/user/yo%20dev/listens" &&
+      url.searchParams.get("count") === "100"
+    ) {
+      return jsonResponse({
+        payload: {
+          listens: [
+            {
+              listened_at: 1700000000,
+              track_metadata: {
+                track_name: "Recent",
+                artist_name: "Recent Artist",
+                release_name: "Recent Album",
+                mbid_mapping: {
+                  release_mbid: "11111111-1111-4111-8111-111111111111",
+                  caa_release_mbid: "22222222-2222-4222-8222-222222222222",
+                },
+              },
+            },
+            {
+              listened_at: 1699999000,
+              track_metadata: {
+                track_name: "Second",
+                artist_name: "Second Artist",
+              },
+            },
+          ],
+        },
+      });
     }
-    if (url.pathname === "/v1/me") return jsonResponse({ display_name: "Listener" });
-    if (url.pathname === "/v1/me/top/artists") {
-      return jsonResponse({ items: [{ name: "Top Artist" }] });
+    if (url.pathname === "/1/stats/user/yo%20dev/artists") {
+      return jsonResponse({
+        payload: {
+          artists: [{ artist_name: "Top Artist", listen_count: 42 }],
+        },
+      });
     }
-    if (url.pathname === "/v1/me/top/tracks") {
-      return jsonResponse({ items: [{ name: "Track" }, { name: "Track 2" }] });
+    if (url.hostname === "coverartarchive.org") {
+      return new Response(null, {
+        status: 307,
+        headers: { location: "https://archive.org/test-cover.jpg" },
+      });
     }
-    if (url.pathname === "/v1/me/player/currently-playing") {
-      return new Response(null, { status: 204 });
+    if (url.hostname === "archive.org") {
+      return new Response(new Uint8Array([1, 2, 3, 4]), {
+        headers: { "content-type": "image/jpeg" },
+      });
     }
-    if (url.pathname === "/v1/me/player/recently-played") {
-      return jsonResponse({ items: [{ track: { name: "Recent" } }] });
-    }
-    throw new Error(`Unexpected Spotify request: ${url.pathname}`);
+    throw new Error(`Unexpected ListenBrainz request: ${url.pathname}`);
   });
 
   try {
-    const data = await getSpotifyData();
+    const data = await getListenBrainzData();
 
-    assert.equal(data.displayName, "Listener");
+    assert.equal(data.displayName, "yo dev");
     assert.equal(data.topArtist, "Top Artist");
-    assert.equal(data.topTrackCount, 2);
-    assert.equal(data.playbackStatus, "NOT PLAYING");
-    assert.equal(data.trackName, "Nothing playing right now");
+    assert.equal(data.topArtistListens, 42);
+    assert.equal(data.listenLabel, "LATEST LISTEN");
+    assert.equal(data.trackName, "Recent");
+    assert.equal(data.artistName, "Recent Artist");
+    assert.match(data.listenTime, /^LISTENED NOV 14, 22:13 UTC$/);
     assert.equal(data.recent1.track, "Recent");
-    assert.equal(data.recent2.track, "No recent play");
-    assert.equal(requestedUrls.length, 6);
+    assert.equal(data.recent2.track, "Second");
+    assert.equal(
+      data.albumImage,
+      "data:image/jpeg;base64,AQIDBA==",
+    );
+    assert.equal(data.recent1.image, "data:image/jpeg;base64,AQIDBA==");
+    assert.ok(
+      requestedUrls.some(
+        (url) =>
+          url.hostname === "coverartarchive.org" &&
+          url.pathname.includes("22222222-2222-4222-8222-222222222222"),
+      ),
+    );
+    const apiUrls = requestedUrls.filter(
+      (url) => url.hostname === "api.listenbrainz.org",
+    );
+    assert.equal(apiUrls.length, 2);
+    assert.ok(
+      apiUrls.every(
+        (url) =>
+          url.searchParams.get("range") === (url.pathname.includes("/artists") ? "month" : null),
+      ),
+    );
+    assert.ok(
+      requestHeaders
+        .filter(({ hostname }) => hostname === "api.listenbrainz.org")
+        .every(({ headers }) =>
+          headers["User-Agent"].includes("vergiLgood1-profile/1.0"),
+        ),
+    );
   } finally {
     fetchMock.mock.restore();
     restoreEnv();
   }
 });
 
-test("Spotify generator retries a temporary 503 response", async () => {
-  const restoreEnv = setTestEnv({
-    SPOTIFY_CLIENT_ID: "test-client",
-    SPOTIFY_CLIENT_SECRET: "test-secret",
-    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
-  });
-  let topTrackRequests = 0;
+test("ListenBrainz generator retries a temporary 503 response", async () => {
+  const restoreEnv = setTestEnv({ LISTENBRAINZ_USERNAME: "listener" });
+  let listenRequests = 0;
   const fetchMock = mock.method(globalThis, "fetch", async (input) => {
     const url = new URL(input);
 
-    if (url.hostname === "accounts.spotify.com") {
-      return jsonResponse({ access_token: "test-access-token" });
-    }
-    if (url.pathname === "/v1/me") return jsonResponse({ display_name: "Listener" });
-    if (url.pathname === "/v1/me/top/artists") return jsonResponse({ items: [] });
-    if (url.pathname === "/v1/me/top/tracks") {
-      topTrackRequests += 1;
-      if (topTrackRequests === 1) {
+    if (url.pathname.endsWith("/listens")) {
+      listenRequests += 1;
+      if (listenRequests === 1) {
         return new Response("Temporary outage", {
           status: 503,
           headers: { "retry-after": "0" },
         });
       }
-      return jsonResponse({ items: [{ name: "Recovered track" }] });
+      return jsonResponse({ payload: { listens: [] } });
     }
-    if (url.pathname === "/v1/me/player/currently-playing") {
-      return new Response(null, { status: 204 });
+    if (url.pathname.endsWith("/artists")) {
+      return jsonResponse({ payload: { artists: [] } });
     }
-    if (url.pathname === "/v1/me/player/recently-played") {
-      return jsonResponse({ items: [] });
-    }
-    throw new Error(`Unexpected Spotify request: ${url.pathname}`);
+    throw new Error(`Unexpected ListenBrainz request: ${url.pathname}`);
   });
 
   try {
-    const data = await getSpotifyData();
-    assert.equal(data.topTrackCount, 1);
-    assert.equal(topTrackRequests, 2);
+    const data = await getListenBrainzData();
+    assert.equal(data.trackName, "No recent listen");
+    assert.equal(listenRequests, 2);
   } finally {
     fetchMock.mock.restore();
     restoreEnv();
   }
 });
 
-test("Spotify generator bounds retries when a 503 persists", async () => {
-  const restoreEnv = setTestEnv({
-    SPOTIFY_CLIENT_ID: "test-client",
-    SPOTIFY_CLIENT_SECRET: "test-secret",
-    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
-  });
-  let topTrackRequests = 0;
+test("ListenBrainz generator derives a top artist when stats are not ready", async () => {
+  const restoreEnv = setTestEnv({ LISTENBRAINZ_USERNAME: "listener" });
   const fetchMock = mock.method(globalThis, "fetch", async (input) => {
     const url = new URL(input);
 
-    if (url.hostname === "accounts.spotify.com") {
-      return jsonResponse({ access_token: "test-access-token" });
+    if (url.pathname.endsWith("/listens")) {
+      return jsonResponse({
+        payload: {
+          listens: [
+            { track_metadata: { artist_name: "Frequent Artist" } },
+            { track_metadata: { artist_name: "Other Artist" } },
+            { track_metadata: { artist_name: "frequent artist" } },
+          ],
+        },
+      });
     }
-    if (url.pathname === "/v1/me") return jsonResponse({ display_name: "Listener" });
-    if (url.pathname === "/v1/me/top/artists") return jsonResponse({ items: [] });
-    if (url.pathname === "/v1/me/top/tracks") {
-      topTrackRequests += 1;
+    if (url.pathname.endsWith("/artists")) {
+      return new Response(null, { status: 204 });
+    }
+    throw new Error(`Unexpected ListenBrainz request: ${url.pathname}`);
+  });
+
+  try {
+    const data = await getListenBrainzData();
+    assert.equal(data.topArtist, "Frequent Artist");
+    assert.equal(data.topArtistListens, 2);
+    assert.equal(data.topArtistRange, "RECENT LISTENS");
+    assert.equal(data.recent1.track, "No recent listen");
+  } finally {
+    fetchMock.mock.restore();
+    restoreEnv();
+  }
+});
+
+test("ListenBrainz generator bounds retries when a 503 persists", async () => {
+  const restoreEnv = setTestEnv({ LISTENBRAINZ_USERNAME: "listener" });
+  let listenRequests = 0;
+  const fetchMock = mock.method(globalThis, "fetch", async (input) => {
+    const url = new URL(input);
+
+    if (url.pathname.endsWith("/listens")) {
+      listenRequests += 1;
       return new Response("Temporary outage", {
         status: 503,
         headers: { "retry-after": "0" },
       });
     }
-    if (url.pathname === "/v1/me/player/currently-playing") {
-      return new Response(null, { status: 204 });
-    }
-    if (url.pathname === "/v1/me/player/recently-played") {
-      return jsonResponse({ items: [] });
-    }
-    throw new Error(`Unexpected Spotify request: ${url.pathname}`);
+    throw new Error(`Unexpected ListenBrainz request: ${url.pathname}`);
   });
 
   try {
     await assert.rejects(
-      getSpotifyData(),
-      /Spotify API request failed: me\/top\/tracks\?limit=10&time_range=short_term \(HTTP 503\)/,
+      getListenBrainzData(),
+      /ListenBrainz API request failed: \/1\/user\/listener\/listens \(HTTP 503\)/,
     );
-    assert.equal(topTrackRequests, 3);
-  } finally {
-    fetchMock.mock.restore();
-    restoreEnv();
-  }
-});
-
-test("Spotify token refresh reports OAuth errors without exposing credentials", async () => {
-  const restoreEnv = setTestEnv({
-    SPOTIFY_CLIENT_ID: "test-client",
-    SPOTIFY_CLIENT_SECRET: "test-secret",
-    SPOTIFY_REFRESH_TOKEN: "test-refresh-token",
-  });
-  const fetchMock = mock.method(globalThis, "fetch", async () => jsonResponse({
-    error: "invalid_grant",
-    error_description: "Invalid refresh token",
-  }, 400));
-
-  try {
-    await assert.rejects(getSpotifyData(), (error) => {
-      assert.match(error.message, /refresh token is invalid, expired, or revoked/);
-      assert.doesNotMatch(error.message, /test-client|test-secret|test-refresh-token/);
-      return true;
-    });
+    assert.equal(listenRequests, 3);
   } finally {
     fetchMock.mock.restore();
     restoreEnv();
@@ -224,16 +271,28 @@ test("Steam generator fills profile statistics and escapes API values", () => {
     level: 23,
     gamesCount: 47,
     totalPlaytime: "812.4h",
-    lastPlayedGame: "Game <One>",
-    lastPlayedAt: "Last played Nov 15, 2026",
+    recentGames: [
+      {
+        name: "Game <One>",
+        lastPlayedAt: "Last played Nov 15, 2026",
+        playtime: "812.4h",
+      },
+      {
+        name: "Second Game",
+        lastPlayedAt: "Last played Nov 14, 2026",
+        playtime: "45.0h",
+      },
+    ],
     gamesWithHistory: 3,
     steamId: "76561199059422206",
   }, steamTemplate);
 
   assert.match(svg, /Player &lt;One&gt; &amp; Co/);
   assert.match(svg, /Game &lt;One&gt;/);
+  assert.match(svg, /Second Game/);
   assert.match(svg, /href="data:image\/jpeg;base64,AQIDBA=="/);
   assert.match(svg, /812\.4h/);
+  assert.match(svg, /45\.0h/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });
 
@@ -292,8 +351,11 @@ test("Steam generator aggregates account and recent-play data", async () => {
     assert.equal(data.level, 12);
     assert.equal(data.gamesCount, 2);
     assert.equal(data.totalPlaytime, "4.0h");
-    assert.equal(data.lastPlayedGame, "Recent Game");
-    assert.equal(data.lastPlayedAt, "Last played Nov 15, 2026");
+    assert.deepEqual(
+      data.recentGames.map((game) => game.name),
+      ["Recent Game", "Older Game"],
+    );
+    assert.equal(data.recentGames[0].lastPlayedAt, "Last played Nov 15, 2026");
     assert.equal(data.gamesWithHistory, 2);
     assert.equal(data.avatarUrl, "data:image/jpeg;base64,AQIDBA==");
     const apiUrls = requestedUrls.filter((url) => url.hostname === "api.steampowered.com");

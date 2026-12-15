@@ -147,11 +147,11 @@ Java         18 mins               ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
 <table width="100%">
   <tr>
     <td width="50%" align="center" valign="top">
-      <a href="https://open.spotify.com/user/ea4f7f4r2oouzd9bdjl88t440">
+      <a href="https://listenbrainz.org/user/yodev">
         <img
           src="./profile/spotify.svg"
           width="100%"
-          alt="Spotify listening profile"
+          alt="Spotify listening profile powered by ListenBrainz"
         />
       </a>
     </td>

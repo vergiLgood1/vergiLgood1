@@ -38,9 +38,7 @@ jobs:
 
       - name: Generate Spotify profile card
         env:
-          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          LISTENBRAINZ_USERNAME: yodev
         run: node scripts/generate-spotify-profile.mjs
 
       - name: Commit profile card

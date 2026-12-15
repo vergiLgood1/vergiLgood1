@@ -13,7 +13,7 @@ const steamAvatarHosts = new Set([
 ]);
 
 const personaStates = [
-  { status: "Offline", color: "#565f89" },
+  { status: "Offline", color: "#9aa5ce" },
   { status: "Online", color: "#9ece6a" },
   { status: "Busy", color: "#f7768e" },
   { status: "Away", color: "#e0af68" },
@@ -45,41 +45,40 @@ function sumPlaytime(games, field) {
 }
 
 function getLastPlayedActivity(games) {
-  let latest = null;
-  let gamesWithHistory = 0;
+  const playedGames = games
+    .map((game) => ({ game, timestamp: Number(game.rtime_last_played) }))
+    .filter(({ timestamp }) => Number.isFinite(timestamp) && timestamp > 0)
+    .sort((first, second) => second.timestamp - first.timestamp);
 
-  for (const game of games) {
-    const timestamp = Number(game.rtime_last_played);
-    if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
+  const recentGames = playedGames.slice(0, 2).map(({ game, timestamp }) => {
+    const date = new Date(timestamp * 1000);
+    const formattedDate = Number.isNaN(date.getTime())
+      ? "date unavailable"
+      : new Intl.DateTimeFormat("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        }).format(date);
 
-    gamesWithHistory += 1;
-    if (!latest || timestamp > latest.timestamp) {
-      latest = { game, timestamp };
-    }
-  }
-
-  if (!latest) {
     return {
-      lastPlayedGame: "No recorded play activity",
-      lastPlayedAt: "No last-played date available",
-      gamesWithHistory,
+      name: game.name || `App ${game.appid ?? "unknown"}`,
+      lastPlayedAt: `Last played ${formattedDate}`,
+      playtime: formatHours(game.playtime_forever),
     };
-  }
+  });
 
-  const date = new Date(latest.timestamp * 1000);
-  const formattedDate = Number.isNaN(date.getTime())
-    ? "date unavailable"
-    : new Intl.DateTimeFormat("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      timeZone: "UTC",
-    }).format(date);
+  while (recentGames.length < 2) {
+    recentGames.push({
+      name: "No recorded play activity",
+      lastPlayedAt: "No last-played date available",
+      playtime: "Unavailable",
+    });
+  }
 
   return {
-    lastPlayedGame: latest.game.name || `App ${latest.game.appid ?? "unknown"}`,
-    lastPlayedAt: `Last played ${formattedDate}`,
-    gamesWithHistory,
+    recentGames,
+    gamesWithHistory: playedGames.length,
   };
 }
 
@@ -92,8 +91,12 @@ export function renderSteamCard(data, template) {
     level: data.level,
     games_count: data.gamesCount,
     total_playtime: data.totalPlaytime,
-    last_played_game: fitText(data.lastPlayedGame, 38),
-    last_played_at: data.lastPlayedAt,
+    recent_1_name: fitText(data.recentGames[0].name, 22),
+    recent_1_last_played: fitText(data.recentGames[0].lastPlayedAt, 30),
+    recent_1_playtime: data.recentGames[0].playtime,
+    recent_2_name: fitText(data.recentGames[1].name, 22),
+    recent_2_last_played: fitText(data.recentGames[1].lastPlayedAt, 30),
+    recent_2_playtime: data.recentGames[1].playtime,
     games_with_history: data.gamesWithHistory,
     steam_id: data.steamId,
   };
@@ -174,7 +177,7 @@ export async function getSteamData() {
   const activity = getLastPlayedActivity(ownedGames);
   const state = personaStates[Number(player.personastate)] ?? {
     status: "Unknown",
-    color: "#565f89",
+    color: "#9aa5ce",
   };
 
   return {
