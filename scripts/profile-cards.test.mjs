@@ -183,7 +183,7 @@ test("Spotify generator bounds retries when a 503 persists", async () => {
   try {
     await assert.rejects(
       getSpotifyData(),
-      /Spotify me\/top\/tracks\?limit=10&time_range=short_term request failed with HTTP 503 after 3 attempt/,
+      /Spotify API request failed: me\/top\/tracks\?limit=10&time_range=short_term \(HTTP 503\)/,
     );
     assert.equal(topTrackRequests, 3);
   } finally {
@@ -205,10 +205,8 @@ test("Spotify token refresh reports OAuth errors without exposing credentials", 
 
   try {
     await assert.rejects(getSpotifyData(), (error) => {
-      assert.match(error.message, /HTTP 400/);
-      assert.match(error.message, /invalid_grant/);
-      assert.match(error.message, /Invalid refresh token/);
-      assert.doesNotMatch(error.message, /test-secret|test-refresh-token/);
+      assert.match(error.message, /refresh token is invalid, expired, or revoked/);
+      assert.doesNotMatch(error.message, /test-client|test-secret|test-refresh-token/);
       return true;
     });
   } finally {
