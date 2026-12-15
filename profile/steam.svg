@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390" fill="none" role="img" aria-labelledby="title desc">
 
   <title id="title">Steam Profile - Yodev1</title>
   <desc id="desc">Steam profile and gaming statistics</desc>
 
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="330">
+    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="390" gradientUnits="userSpaceOnUse">
       <stop stop-color="#1a1b26"/>
       <stop offset="1" stop-color="#24283b"/>
     </linearGradient>
@@ -15,7 +15,7 @@
   </defs>
 
   <!-- Background -->
-  <rect x="1" y="1" width="518" height="328" rx="14" fill="url(#bg)" stroke="#414868"/>
+  <rect x="1" y="1" width="518" height="388" rx="14" fill="url(#bg)" stroke="#414868"/>
 
   <!-- Header -->
   <g clip-path="url(#avatar)">
@@ -26,7 +26,7 @@
 
   <text x="120" y="76" fill="#c0caf5" font-size="25" font-family="Arial" font-weight="bold">Yodev1</text>
 
-  <circle cx="124" cy="94" r="4" fill="#565f89"/>
+  <circle cx="124" cy="94" r="4" fill="#9aa5ce"/>
   <text x="135" y="98" fill="#9aa5ce" font-size="12" font-family="Arial">Offline</text>
 
   <text x="492" y="43" fill="#9aa5ce" font-size="11" text-anchor="end" font-family="Arial">LEVEL 8</text>
@@ -47,19 +47,29 @@
 
   <line x1="28" y1="198" x2="492" y2="198" stroke="#414868"/>
 
-  <!-- Most Recently Played -->
-  <text x="28" y="222" fill="#7aa2f7" font-size="11" font-weight="bold" font-family="Arial">LAST PLAYED</text>
+  <!-- Two Most Recently Played Games -->
+  <text x="28" y="222" fill="#7aa2f7" font-size="11" font-weight="bold" font-family="Arial">RECENTLY PLAYED</text>
 
-  <text x="28" y="251" fill="#c0caf5" font-size="15" font-weight="bold" font-family="Arial">Wuthering Waves</text>
+  <rect x="28" y="236" width="224" height="108" rx="8" fill="#24283b" stroke="#414868"/>
+  <text x="40" y="256" fill="#7aa2f7" font-size="9" font-weight="bold" font-family="Arial">MOST RECENT</text>
+  <text x="40" y="279" fill="#c0caf5" font-size="13" font-weight="bold" font-family="Arial">Wuthering Waves</text>
+  <text x="40" y="297" fill="#9aa5ce" font-size="10" font-family="Arial">Last played Sep 15, 2026</text>
+  <line x1="40" y1="309" x2="240" y2="309" stroke="#414868"/>
+  <text x="40" y="329" fill="#9aa5ce" font-size="9" font-family="Arial">TOTAL PLAYTIME</text>
+  <text x="240" y="329" fill="#c0caf5" font-size="10" font-weight="bold" text-anchor="end" font-family="Arial">261.6h</text>
 
-  <text x="28" y="272" fill="#9aa5ce" font-size="11" font-family="Arial">Last played Sep 15, 2026</text>
+  <rect x="268" y="236" width="224" height="108" rx="8" fill="#24283b" stroke="#414868"/>
+  <text x="280" y="256" fill="#7aa2f7" font-size="9" font-weight="bold" font-family="Arial">PREVIOUS</text>
+  <text x="280" y="279" fill="#c0caf5" font-size="13" font-weight="bold" font-family="Arial">Sons Of The Forest</text>
+  <text x="280" y="297" fill="#9aa5ce" font-size="10" font-family="Arial">Last played Jul 18, 2026</text>
+  <line x1="280" y1="309" x2="480" y2="309" stroke="#414868"/>
+  <text x="280" y="329" fill="#9aa5ce" font-size="9" font-family="Arial">TOTAL PLAYTIME</text>
+  <text x="480" y="329" fill="#c0caf5" font-size="10" font-weight="bold" text-anchor="end" font-family="Arial">24.7h</text>
 
-  <text x="492" y="251" fill="#9aa5ce" font-size="11" text-anchor="end" font-family="Arial">12 games played</text>
-
-  <line x1="28" y1="291" x2="492" y2="291" stroke="#414868"/>
+  <line x1="28" y1="357" x2="492" y2="357" stroke="#414868"/>
 
   <!-- Footer -->
-  <text x="28" y="313" fill="#7aa2f7" font-size="10" font-weight="bold" font-family="Arial">OPEN STEAM PROFILE ↗</text>
+  <text x="28" y="377" fill="#7aa2f7" font-size="10" font-weight="bold" font-family="Arial">OPEN STEAM PROFILE ↗</text>
 
-  <text x="492" y="313" fill="#565f89" font-size="10" text-anchor="end" font-family="Arial">76561199059422206</text>
+  <text x="492" y="377" fill="#9aa5ce" font-size="10" text-anchor="end" font-family="Arial">76561199059422206</text>
 </svg>
