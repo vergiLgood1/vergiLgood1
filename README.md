@@ -143,14 +143,6 @@ Java         18 mins               ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
 
 ## Beyond Code
 
-Spotify updates use the `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and
-`SPOTIFY_REFRESH_TOKEN` Actions secrets. Reauthorize the refresh token with
-`user-read-private`, `user-read-currently-playing`, `user-top-read`, and
-`user-read-recently-played`. Steam updates use the `STEAM_API_KEY` Actions secret.
-
-Spotify Actions secrets need the scopes `user-read-private`,
-`user-read-currently-playing`, `user-top-read`, and
-`user-read-recently-played`. Steam updates require the `STEAM_API_KEY` secret.
 
 <table width="100%">
   <tr>
