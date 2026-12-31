@@ -4,8 +4,8 @@ import { pathToFileURL } from "node:url";
 
 import { fitText, renderSvgTemplate, safeImageUrl } from "./profile-svg.mjs";
 
-const templatePath = new URL("../templates/spotify.svg", import.meta.url);
-const outputPath = new URL("../profile/spotify.svg", import.meta.url);
+const templatePath = new URL("../templates/youtube-music.svg", import.meta.url);
+const outputPath = new URL("../profile/youtube-music.svg", import.meta.url);
 const apiRoot = "https://api.listenbrainz.org";
 const userAgent =
   "vergiLgood1-profile/1.0 (https://github.com/vergiLgood1/vergiLgood1)";
@@ -237,7 +237,7 @@ function recentTrackValues(listen, image) {
   };
 }
 
-export function renderSpotifyCard(data, template) {
+export function renderYouTubeMusicCard(data, template) {
   const replacements = {
     display_name: fitText(data.displayName, 28),
     album_image: safeImageUrl(data.albumImage),
@@ -328,19 +328,19 @@ export async function getListenBrainzData() {
   };
 }
 
-export async function generateSpotifyProfile() {
-  console.log("Fetching ListenBrainz listening data...");
+export async function generateYouTubeMusicProfile() {
+  console.log("Fetching ListenBrainz listening data for YouTube Music...");
 
   const [data, template] = await Promise.all([
     getListenBrainzData(),
     readFile(templatePath, "utf8"),
   ]);
 
-  console.log("Rendering Spotify listening profile SVG...");
-  const svg = renderSpotifyCard(data, template);
+  console.log("Rendering YouTube Music listening profile SVG...");
+  const svg = renderYouTubeMusicCard(data, template);
   await writeFile(outputPath, svg, "utf8");
 
-  console.log("Successfully updated profile/spotify.svg");
+  console.log("Successfully updated profile/youtube-music.svg");
   console.log({
     username: data.displayName,
     latestTrack: data.trackName,
@@ -355,8 +355,8 @@ const isMainModule =
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
 if (isMainModule) {
-  generateSpotifyProfile().catch((error) => {
-    console.error("\nSpotify profile generation failed:");
+  generateYouTubeMusicProfile().catch((error) => {
+    console.error("\nYouTube Music profile generation failed:");
     console.error(error.message);
 
     process.exitCode = 1;

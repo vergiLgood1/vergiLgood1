@@ -3,11 +3,11 @@ import { readFile } from "node:fs/promises";
 import test, { mock } from "node:test";
 import {
   getListenBrainzData,
-  renderSpotifyCard,
-} from "./generate-spotify-profile.mjs";
+  renderYouTubeMusicCard,
+} from "./generate-youtube-music-profile.mjs";
 import { getSteamData, renderSteamCard } from "./generate-steam-profile.mjs";
 
-const spotifyTemplate = await readFile(new URL("../templates/spotify.svg", import.meta.url), "utf8");
+const youtubeMusicTemplate = await readFile(new URL("../templates/youtube-music.svg", import.meta.url), "utf8");
 const steamTemplate = await readFile(new URL("../templates/steam.svg", import.meta.url), "utf8");
 
 function jsonResponse(data, status = 200) {
@@ -28,8 +28,8 @@ function setTestEnv(values) {
   };
 }
 
-test("ListenBrainz data fills the profile template and escapes values", () => {
-  const svg = renderSpotifyCard({
+test("YouTube Music profile template fills data and escapes values", () => {
+  const svg = renderYouTubeMusicCard({
     displayName: "Diyo & <Friends>",
     albumImage: "https://i.scdn.co/image/cover?a=1&b=2",
     listenLabel: "LATEST LISTEN",
@@ -50,7 +50,7 @@ test("ListenBrainz data fills the profile template and escapes values", () => {
       track: "Second Track",
       artist: "Second Artist",
     },
-  }, spotifyTemplate);
+  }, youtubeMusicTemplate);
 
   assert.match(svg, /Diyo &amp; &lt;Friends&gt;/);
   assert.match(svg, /Track &lt;One&gt;/);
@@ -59,6 +59,8 @@ test("ListenBrainz data fills the profile template and escapes values", () => {
   assert.match(svg, /10 LISTENS/);
   assert.doesNotMatch(svg, /<linearGradient\b|url\(#background\)/);
   assert.match(svg, /fill="#1a1b26"/);
+  assert.match(svg, /YOUTUBE MUSIC/);
+  assert.match(svg, /fill="#ff0033"/);
   assert.match(svg, /href=""/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });

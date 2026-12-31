@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390" fill="none" role="img" aria-labelledby="title desc">
+
+  <title id="title">YouTube Music Listening Profile - {{display_name}}</title>
+  <desc id="desc">
+    YouTube Music listening activity scrobbled with Aeri to ListenBrainz,
+    top artist, and recently played tracks.
+  </desc>
+
+  <defs>
+    <clipPath id="albumCover">
+      <rect x="28" y="58" width="104" height="104" rx="10"/>
+    </clipPath>
+
+    <clipPath id="recentCover1">
+      <rect x="28" y="296" width="38" height="38" rx="5"/>
+    </clipPath>
+
+    <clipPath id="recentCover2">
+      <rect x="28" y="342" width="38" height="38" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect x="1" y="1" width="518" height="388" rx="14" fill="#1a1b26" stroke="#414868"/>
+
+  <!-- Header -->
+  <circle cx="38" cy="25" r="9" fill="#ff0033"/>
+  <path d="M35 20.5L43 25L35 29.5V20.5Z" fill="#ffffff"/>
+
+  <text x="54" y="29" fill="#ff0033" font-family="Arial" font-size="11" font-weight="bold" letter-spacing="1.5">
+    YOUTUBE MUSIC · AERI
+  </text>
+
+  <text x="492" y="29" fill="#9aa5ce" font-family="Arial" font-size="10" text-anchor="end">
+    {{display_name}}
+  </text>
+
+  <line x1="28" y1="43" x2="492" y2="43" stroke="#414868"/>
+
+  <!-- Latest Listen -->
+  <rect x="28" y="58" width="104" height="104" rx="10" fill="#34354a"/>
+
+  <g clip-path="url(#albumCover)">
+    <image href="{{album_image}}" x="28" y="58" width="104" height="104" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+
+  <text x="154" y="72" fill="#ff0033" font-family="Arial" font-size="10" font-weight="bold">
+    {{listen_label}}
+  </text>
+
+  <text x="154" y="98" fill="#c0caf5" font-family="Arial" font-size="20" font-weight="bold">
+    {{track_name}}
+  </text>
+
+  <text x="154" y="120" fill="#9aa5ce" font-family="Arial" font-size="13">
+    {{artist_name}}
+  </text>
+
+  <text x="154" y="141" fill="#9aa5ce" font-family="Arial" font-size="11">
+    {{album_name}}
+  </text>
+
+  <text x="154" y="164" fill="#9aa5ce" font-family="Arial" font-size="10">
+    {{listen_time}}
+  </text>
+
+  <line x1="28" y1="202" x2="492" y2="202" stroke="#414868"/>
+
+  <!-- Top Artist -->
+  <text x="28" y="225" fill="#ff0033" font-family="Arial" font-size="10" font-weight="bold">
+    TOP ARTIST
+  </text>
+
+  <text x="28" y="247" fill="#c0caf5" font-family="Arial" font-size="13" font-weight="bold">
+    {{top_artist}}
+  </text>
+
+  <!-- Top Artist Listen Count -->
+  <text x="492" y="225" fill="#9aa5ce" font-family="Arial" font-size="10" text-anchor="end">
+    TOP ARTIST · {{time_range}}
+  </text>
+
+  <text x="492" y="247" fill="#c0caf5" font-family="Arial" font-size="13" font-weight="bold" text-anchor="end">
+    {{top_artist_listens}} LISTENS
+  </text>
+
+  <line x1="28" y1="265" x2="492" y2="265" stroke="#414868"/>
+
+  <!-- Recently Played -->
+  <text x="28" y="286" fill="#ff0033" font-family="Arial" font-size="10" font-weight="bold">
+    RECENTLY PLAYED
+  </text>
+
+  <rect x="28" y="296" width="38" height="38" rx="5" fill="#34354a"/>
+
+  <g clip-path="url(#recentCover1)">
+    <image href="{{recent_1_image}}" x="28" y="296" width="38" height="38" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+
+  <text x="78" y="313" fill="#c0caf5" font-family="Arial" font-size="12" font-weight="bold">
+    {{recent_1_track}}
+  </text>
+
+  <text x="78" y="328" fill="#9aa5ce" font-family="Arial" font-size="10">
+    {{recent_1_artist}}
+  </text>
+
+  <rect x="28" y="342" width="38" height="38" rx="5" fill="#34354a"/>
+
+  <g clip-path="url(#recentCover2)">
+    <image href="{{recent_2_image}}" x="28" y="342" width="38" height="38" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+
+  <text x="78" y="359" fill="#c0caf5" font-family="Arial" font-size="12" font-weight="bold">
+    {{recent_2_track}}
+  </text>
+
+  <text x="78" y="374" fill="#9aa5ce" font-family="Arial" font-size="10">
+    {{recent_2_artist}}
+  </text>
+
+</svg>

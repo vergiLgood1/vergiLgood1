@@ -150,9 +150,9 @@ Java         18 mins               ▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
     <td width="50%" align="center" valign="top">
       <a href="https://listenbrainz.org/user/yodev">
         <img
-          src="./profile/spotify.svg"
+          src="./profile/youtube-music.svg"
           width="100%"
-          alt="Spotify listening profile powered by ListenBrainz"
+          alt="YouTube Music listening profile scrobbled with Aeri to ListenBrainz"
         />
       </a>
     </td>
