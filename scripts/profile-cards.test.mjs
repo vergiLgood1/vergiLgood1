@@ -60,7 +60,7 @@ test("YouTube Music profile template fills data and escapes values", () => {
   assert.doesNotMatch(svg, /<linearGradient\b|url\(#background\)/);
   assert.match(svg, /fill="#1a1b26"/);
   assert.match(svg, /YOUTUBE MUSIC/);
-  assert.match(svg, /fill="#ff0033"/);
+  assert.doesNotMatch(svg, /#ff0033/);
   assert.match(svg, /href=""/);
   assert.doesNotMatch(svg, /\{\{[a-z_]+\}\}/);
 });
